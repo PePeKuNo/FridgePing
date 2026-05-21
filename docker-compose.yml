@@ -1,0 +1,134 @@
+services:
+  frontend:
+    image: fridgeping-frontend:1.0.0
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api
+    ports:
+      - "80:80"
+    networks:
+      - public
+      - internal
+    depends_on:
+      backend:
+        condition: service_healthy
+    stop_grace_period: 10s
+    cpus: "0.50"
+    mem_limit: 256m
+    logging: &default-logging
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  backend:
+    image: fridgeping-backend:1.0.0
+    build:
+      context: ./backend
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-fridgeping}
+      POSTGRES_USER: ${POSTGRES_USER:-fridgeping}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      REDIS_URL: redis://redis:6379/0
+      FRONTEND_ORIGIN: http://localhost:5173
+      BACKEND_INSTANCE: compose-backend
+      DEFAULT_EXPIRING_DAYS: ${DEFAULT_EXPIRING_DAYS:-3}
+    secrets:
+      - postgres_password
+    networks:
+      - internal
+      - data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
+    stop_grace_period: 20s
+    cpus: "0.75"
+    mem_limit: 512m
+    logging: *default-logging
+
+  worker:
+    image: fridgeping-worker:1.0.0
+    build:
+      context: ./worker
+    environment:
+      WORKER_ID: compose-worker
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    networks:
+      - internal
+      - data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    stop_grace_period: 20s
+    cpus: "0.25"
+    mem_limit: 128m
+    logging: *default-logging
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-fridgeping}
+      POSTGRES_USER: ${POSTGRES_USER:-fridgeping}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    cpus: "0.75"
+    mem_limit: 512m
+    logging: *default-logging
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis_data:/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    cpus: "0.25"
+    mem_limit: 128m
+    logging: *default-logging
+
+secrets:
+  postgres_password:
+    file: ./secrets/postgres_password.txt
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  public:
+  internal:
+    internal: true
+  data:
+    internal: true

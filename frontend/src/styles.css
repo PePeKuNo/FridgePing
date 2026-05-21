@@ -1,0 +1,345 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #eef2f5;
+  color: #17212b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.appShell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 40px;
+}
+
+.topbar,
+.statusBand,
+.workspace {
+  display: grid;
+  gap: 16px;
+}
+
+.topbar {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand svg {
+  color: #0f766e;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+.brand p,
+.listHeader p,
+.muted {
+  color: #617080;
+}
+
+.iconButton,
+.primaryButton,
+.segments button {
+  border: 0;
+  border-radius: 8px;
+}
+
+.iconButton {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  color: #26323f;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+
+.statusBand {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(280px, 1.3fr);
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+
+.metric,
+.serviceState,
+.entryPanel,
+.listPanel,
+.notice {
+  background: #ffffff;
+  border: 1px solid #dbe3ea;
+  border-radius: 8px;
+}
+
+.metric {
+  padding: 16px;
+}
+
+.metric span {
+  display: block;
+  color: #617080;
+  font-size: 14px;
+}
+
+.metric strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 28px;
+}
+
+.serviceState {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 7px 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pillOk {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.pillWarn {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.notice {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  color: #991b1b;
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+
+.workspace {
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  align-items: start;
+}
+
+.entryPanel,
+.listPanel {
+  padding: 18px;
+}
+
+.entryPanel {
+  display: grid;
+  gap: 14px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: #394655;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #cbd5df;
+  border-radius: 8px;
+  padding: 9px 11px;
+  color: #17212b;
+  background: #ffffff;
+}
+
+input:focus {
+  outline: 3px solid rgba(20, 184, 166, 0.22);
+  border-color: #0f766e;
+}
+
+.primaryButton {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #ffffff;
+  background: #0f766e;
+  font-weight: 800;
+}
+
+.listHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.segments {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #eef2f5;
+}
+
+.segments button {
+  min-height: 34px;
+  padding: 0 12px;
+  color: #425164;
+  background: transparent;
+  font-weight: 800;
+}
+
+.segments .active {
+  color: #17212b;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+
+.itemList {
+  display: grid;
+  gap: 10px;
+}
+
+.itemRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 12px;
+  border: 1px solid #e4ebf1;
+  border-radius: 8px;
+  background: #fbfcfe;
+}
+
+.itemName {
+  min-width: 0;
+}
+
+.itemName strong,
+.itemName span {
+  display: block;
+}
+
+.itemName strong {
+  overflow-wrap: anywhere;
+}
+
+.itemName span {
+  margin-top: 3px;
+  color: #617080;
+  font-size: 14px;
+}
+
+.dateBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 160px;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.fresh {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.soon {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.expired {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.emptyState {
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  color: #617080;
+  border: 1px dashed #cbd5df;
+  border-radius: 8px;
+}
+
+@media (max-width: 900px) {
+  .statusBand,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .listHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .appShell {
+    width: min(100% - 20px, 1180px);
+    padding-top: 14px;
+  }
+
+  .topbar {
+    grid-template-columns: 1fr;
+  }
+
+  .iconButton {
+    justify-self: start;
+  }
+
+  .itemRow {
+    grid-template-columns: 1fr;
+  }
+
+  .dateBadge {
+    width: 100%;
+  }
+}
